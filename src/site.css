@@ -41,8 +41,78 @@ a {
 
 /* ---- Hero -------------------------------------------------------------- */
 
+/* Registered so calc() on it resolves to a plain number the waves can read. */
+@property --wave-hue {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 218;
+}
+
+/* At least one full window tall; the content keeps its place at the top. */
 .hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
   padding-block: clamp(40px, 8vw, 112px) clamp(64px, 10vw, 144px);
+}
+
+/* The waves break out of the container to the full width of the window.
+   (body has overflow-x: hidden, so 100vw never adds a horizontal scrollbar.) */
+.hero-waves {
+  display: block;
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  z-index: 0;
+  pointer-events: none;
+  background: #000;
+  /* Dot color: the site's accent hue. Any hue in degrees works here. */
+  --wave-hue: var(--glow-h);
+  --wave-density: 1;
+  /* Fades out into the page below. */
+  mask-image: linear-gradient(to bottom, #000 75%, transparent);
+  opacity: 1;
+}
+.hero > .glow-grid {
+  position: relative;
+  z-index: 1;
+}
+
+/* The waves are light on black. On paper, invert them to dark on white and
+   multiply so the white takes on the paper color. Inverting turns a hue to
+   its opposite, so draw the opposite hue: it comes out as the accent again. */
+[data-glow-theme="light"] .hero-waves {
+  --wave-hue: calc(var(--glow-h) + 180);
+  filter: invert(1);
+  mix-blend-mode: multiply;
+}
+
+/* Dark theme: all hero text, list numbers and list lines in bright white so
+   they stand clear of the blue waves. Set on .glow-hue too, because each list
+   row redefines these colors from its own hue. */
+:root:not([data-glow-theme="light"]) :is(.hero, .hero .glow-hue) {
+  --glow-text: #fff;
+  --glow-text-muted: #fff;
+  --glow-core: #fff;
+  --glow-separator: #fff;
+}
+
+/* Phones: the hero's first screen is a poster, the headline over the waves.
+   The waves fill just that screen and fade out before the subtitle and the
+   list, which follow on the plain page. Fewer dots keep the shape calm.
+   121px = masthead (81px) + the hero's top padding at this size (40px). */
+@media (max-width: 767.98px) {
+  .hero-poster {
+    min-height: calc(100svh - 121px);
+  }
+  .hero-waves {
+    inset-block: 0 auto;
+    height: calc(100svh - 81px);
+    --wave-density: 0.6;
+    mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  }
 }
 
 /* ---- Work -------------------------------------------------------------- */

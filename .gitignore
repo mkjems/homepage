@@ -6,3 +6,4 @@ tmp
 .DS_Store
 .env
 .playwright-mcp
+INPUT_FOLDER

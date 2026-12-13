@@ -23,6 +23,7 @@ import {
   useTheme,
 } from "glow-ui";
 import { projects, type Project } from "./projects";
+import "./drift-waves";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const hue = (h: number) => ({ "--glow-h": h }) as CSSProperties;
@@ -98,11 +99,25 @@ function Masthead() {
   );
 }
 
+const reducedMotion =
+  typeof window !== "undefined" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
+      <drift-waves
+        className="hero-waves"
+        aria-hidden="true"
+        duration={22}
+        amplitude={0.45}
+        focus={10.5}
+        blur={2.35}
+        paused={reducedMotion ? "" : undefined}
+      />
+
       <Grid gapY="clamp(40px, 8vw, 112px)">
-        <Col>
+        <Col className="hero-poster">
           <Heading level={1} size="display" id="hero-title">
             <RevealText lines={["Made for", "the browser."]} effect="fade" />
           </Heading>
@@ -246,8 +261,8 @@ function Infrastructure({ n }: { n: number }) {
         <Col span={{ md: 4, lg: 4 }} start={{ lg: 3 }}>
           <Text size="lg" tone="muted" reveal="rise">
             The games, Meet and this page run as Docker containers on a single
-            Hetzner VPS. Each app follows the same recipe, from commit to HTTPS, with no
-            manual steps.
+            Hetzner VPS. Each app follows the same recipe, from commit to HTTPS,
+            with no manual steps.
           </Text>
         </Col>
         <Col span={{ md: 4, lg: 4 }} start={{ lg: 9 }}>
