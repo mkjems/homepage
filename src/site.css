@@ -89,14 +89,17 @@ a {
   mix-blend-mode: multiply;
 }
 
-/* Dark theme: all hero text, list numbers and list lines in bright white so
-   they stand clear of the blue waves. Set on .glow-hue too, because each list
-   row redefines these colors from its own hue. */
-:root:not([data-glow-theme="light"]) :is(.hero, .hero .glow-hue) {
-  --glow-text: #fff;
-  --glow-text-muted: #fff;
-  --glow-core: #fff;
-  --glow-separator: #fff;
+/* Dark theme, tablet and desktop: all hero text, list numbers and list lines
+   in bright white so they stand clear of the blue waves. Set on .glow-hue too,
+   because each list row redefines these colors from its own hue. (On phones
+   the text sits below the waves and keeps its usual colors.) */
+@media (min-width: 768px) {
+  :root:not([data-glow-theme="light"]) :is(.hero, .hero .glow-hue) {
+    --glow-text: #fff;
+    --glow-text-muted: #fff;
+    --glow-core: #fff;
+    --glow-separator: #fff;
+  }
 }
 
 /* Phones: the hero's first screen is a poster, the headline over the waves.
