@@ -118,6 +118,58 @@ a {
   }
 }
 
+/* Hero project list: a hovered (or keyboard-focused) row lights up as a band
+   in its project's own hue, blurs the waves behind it, and its title slides
+   right as an arrow comes in. The rows reach 12px past the column on each
+   side so the band has room around the text; the text itself stays put. */
+.hero .glow-list-item {
+  margin-inline: -12px;
+  padding-inline: 12px;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s,
+    background-color 0.25s,
+    backdrop-filter 0.25s;
+}
+.hero .glow-list-title {
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.hero .glow-list-title::after {
+  content: "→";
+  display: inline-block;
+  margin-left: 0.5em;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition:
+    opacity 0.2s,
+    transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.hero .glow-list-item:is(:hover, :has(.glow-list-link:focus-visible)) {
+  background-color: hsl(var(--glow-h) 100% 55% / 0.4);
+  backdrop-filter: blur(6px);
+  box-shadow:
+    inset 0 2px 0 var(--glow-line),
+    0 0 44px -6px var(--glow-line);
+}
+.hero .glow-list-item:is(:hover, :has(.glow-list-link:focus-visible)) .glow-list-title {
+  transform: translateX(12px);
+}
+.hero .glow-list-item:is(:hover, :has(.glow-list-link:focus-visible)) .glow-list-title::after {
+  opacity: 1;
+  transform: none;
+}
+[data-glow-theme="light"] .hero .glow-list-item:is(:hover, :has(.glow-list-link:focus-visible)) {
+  background-color: hsl(var(--glow-h) 90% 50% / 0.12);
+  box-shadow: inset 0 2px 0 var(--glow-line);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .glow-list-title,
+  .hero .glow-list-title::after {
+    transition: none;
+    transform: none !important;
+  }
+}
+
 /* ---- Work -------------------------------------------------------------- */
 
 .project {
