@@ -132,7 +132,7 @@ function Hero() {
         </Col>
 
         <Col span={{ md: 4, lg: 5 }} start={{ lg: 8 }}>
-          <nav aria-label="Projects" data-no-ripples>
+          <nav aria-label="Projects" className="hero-list" data-no-ripples>
             <List numbered stagger={90}>
               {projects.map((p) => (
                 <ListItem
