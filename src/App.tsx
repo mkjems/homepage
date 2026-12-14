@@ -109,6 +109,7 @@ function Hero() {
       <drift-waves
         className="hero-waves"
         aria-hidden="true"
+        interactive=""
         duration={22}
         amplitude={0.45}
         focus={10.5}
@@ -131,7 +132,7 @@ function Hero() {
         </Col>
 
         <Col span={{ md: 4, lg: 5 }} start={{ lg: 8 }}>
-          <nav aria-label="Projects">
+          <nav aria-label="Projects" data-no-ripples>
             <List numbered stagger={90}>
               {projects.map((p) => (
                 <ListItem
