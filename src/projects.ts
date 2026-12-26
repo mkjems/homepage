@@ -55,6 +55,18 @@ export const projects: Project[] = [
     alt: "Solitaire table: the stock and four empty ace piles on top, seven tableau columns with their top cards turned face up.",
   },
   {
+    slug: "hex",
+    name: "Hex",
+    url: "https://hex.mkjems.dk/",
+    host: "hex.mkjems.dk",
+    hue: 218,
+    genre: "Board game",
+    players: "1 player",
+    description:
+      "The classic connection game. Join your two edges with an unbroken chain before the computer joins its two. Five board sizes, five levels, and a hint when you are stuck.",
+    alt: "Hex board on a dark background: red and blue stones tangled across the middle of a slanted grid of hexagons with red and blue edges.",
+  },
+  {
     slug: "frontlines",
     name: "Frontlines",
     url: "https://frontlines.mkjems.dk/",
